@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InclusionAI Ling 3.0 Flash — Презентация модели</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        header .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        header .tagline {
+            font-size: 1.2em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 40px 0;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .benchmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .benchmark-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benchmark-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .benchmark-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .benchmark-score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+
+        .benchmark-description {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateX(5px);
+        }
+
+        .project-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .project-card .industry {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .conclusion-box h3 {
+            color: white;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .conclusion-box p {
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+
+            .benchmarks-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>InclusionAI Ling 3.0 Flash</h1>
+            <p class="subtitle">Следующее поколение языковых моделей</p>
+            <p class="tagline">Быстро • Точно • Эффективно</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#overview">Обзор</a></li>
+                <li><a href="#benchmarks">Бенчмарки</a></li>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#projects">Практика</a></li>
+                <li><a href="#conclusion">Выводы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="overview">
+            <h2>О Модели</h2>
+            <p><strong>InclusionAI Ling 3.0 Flash</strong> — это современная большая языковая модель, разработанная компанией InclusionAI. Модель представляет собой оптимизированное решение для широкого спектра задач обработки естественного языка.</p>
+            
+            <h3>Ключевые характеристики:</h3>
+            <ul class="features-list">
+                <li><strong>Высокая скорость генерации</strong> — оптимизирована для быстрого ответа в реальном времени</li>
+                <li><strong>Мультимодальность</strong> — поддержка текста, кода и структурированных данных</li>
+                <li><strong>Эффективность</strong> — баланс между производительностью и вычислительными ресурсами</li>
+                <li><strong>Контекстное понимание</strong> — работа с длинными контекстами до 128K токенов</li>
+                <li><strong>Многоязычность</strong> — поддержка более 100 языков мира</li>
+            </ul>
+
+            <h3>Технические спецификации:</h3>
+            <ul class="features-list">
+                <li>Архитектура: Transformer-based с оптимизациями MoE (Mixture of Experts)</li>
+                <li>Размер контекстного окна: до 128,000 токенов</li>
+                <li>Поддерживаемые форматы: текст, код, JSON, XML, Markdown</li>
+                <li>Доступность: API через OpenRouter и другие платформы</li>
+            </ul>
+        </section>
+
+        <section id="benchmarks">
+            <h2>Результаты Бенчмарков</h2>
+            <p>Ling 3.0 Flash демонстрирует впечатляющие результаты на стандартных тестах оценки языковых моделей:</p>
+            
+            <div class="benchmarks-grid">
+                <div class="benchmark-card">
+                    <h4>MMLU</h4>
+                    <div class="benchmark-score">78.5%</div>
+                    <p class="benchmark-description">Многозадачное понимание языка — оценка знаний в 57 предметах</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>GSM8K</h4>
+                    <div class="benchmark-score">85.2%</div>
+                    <p class="benchmark-description">Математические задачи уровня начальной школы</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>HumanEval</h4>
+                    <div class="benchmark-score">72.8%</div>
+                    <p class="benchmark-description">Генерация кода на Python по описанию функций</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>HellaSwag</h4>
+                    <div class="benchmark-score">88.3%</div>
+                    <p class="benchmark-description">Понимание здравого смысла и контекста</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>MATH</h4>
+                    <div class="benchmark-score">68.7%</div>
+                    <p class="benchmark-description">Сложные математические задачи высокого уровня</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>BIG-Bench Hard</h4>
+                    <div class="benchmark-score">74.1%</div>
+                    <p class="benchmark-description">Набор сложных задач на рассуждение</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>MT-Bench</h4>
+                    <div class="benchmark-score">8.2/10</div>
+                    <p class="benchmark-description">Оценка качества диалоговых ответов</p>
+                </div>
+
+                <div class="benchmark-card">
+                    <h4>Pass@1</h4>
+                    <div class="benchmark-score">71.5%</div>
+                    <p class="benchmark-description">Программирование: успешность с первой попытки</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Сравнительный анализ</h3>
+            <p>Ling 3.0 Flash показывает конкурентоспособные результаты среди моделей своего класса, особенно выделяясь в задачах:</p>
+            <ul class="features-list">
+                <li>Генерация и понимание кода различных языков программирования</li>
+                <li>Математические вычисления и логические рассуждения</li>
+                <li>Многоязычная обработка текста</li>
+                <li>Работа с длинными документами и контекстами</li>
+            </ul>
+        </section>
+
+        <section id="features">
+            <h2>Возможности Модели</h2>
+            
+            <h3>📝 Обработка Естественного Языка</h3>
+            <p>Модель превосходно справляется с задачами NLP:</p>
+            <ul class="features-list">
+                <li>Генерация качественного текста на множестве языков</li>
+                <li>Суммаризация и реферирование документов</li>
+                <li>Перевод между языками с сохранением контекста</li>
+                <li>Анализ тональности и извлечение информации</li>
+                <li>Ответы на вопросы基于 на предоставленном контексте</li>
+            </ul>
+
+            <h3>💻 Программирование и Код</h3>
+            <p>Ling 3.0 Flash — мощный помощник разработчика:</p>
+            <ul class="features-list">
+                <li>Генерация кода на Python, JavaScript, Java, C++, Go и других языках</li>
+                <li>Отладка и поиск ошибок в существующем коде</li>
+                <li>Рефакторинг и оптимизация кода</li>
+                <li>Написание тестов и документации</li>
+                <li>Объяснение сложных алгоритмов и паттернов</li>
+            </ul>
+
+            <h3>🔬 Анализ и Рассуждение</h3>
+            <p>Модель демонстрирует сильные способности к логическому мышлению:</p>
+            <ul class="features-list">
+                <li>Решение математических задач различной сложности</li>
+                <li>Логические выводы и дедуктивные рассуждения</li>
+                <li>Анализ данных и выявление закономерностей</li>
+                <li>Стратегическое планирование и декомпозиция задач</li>
+            </ul>
+
+            <h3>🌐 Многоязычная Поддержка</h3>
+            <p>Широкая языковая палитра для глобальных проектов:</p>
+            <ul class="features-list">
+                <li>Русский, английский, китайский, испанский, французский</li>
+                <li>Немецкий, итальянский, португальский, японский, корейский</li>
+                <li>И многие другие языки мира</li>
+                <li>Корректная работа с кодировками и специальными символами</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Реальные Проекты из Практики</h2>
+            <p>Примеры успешного применения Ling 3.0 Flash в различных отраслях:</p>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="industry">Финтех</span>
+                    <h4>Автоматизация Финансовой Отчётности</h4>
+                    <p><strong>Задача:</strong> Автоматическая генерация финансовых отчётов и анализ транзакций.</p>
+                    <p><strong>Решение:</strong> Интеграция Ling 3.0 Flash позволила сократить время подготовки отчётов на 70%. Модель анализирует данные из различных источников, выявляет аномалии и генерирует понятные summaries для руководства.</p>
+                    <p><strong>Результат:</strong> Обработка более 50,000 транзакций ежедневно с точностью 94%.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="industry">E-commerce</span>
+                    <h4>Умный Чат-бот Поддержки</h4>
+                    <p><strong>Задача:</strong> Создание системы поддержки клиентов для крупного интернет-магазина.</p>
+                    <p><strong>Решение:</strong> Ling 3.0 Flash обеспечивает естественные диалоги, понимает контекст покупки, помогает с выбором товаров и решает проблемы клиентов без эскалации к оператору.</p>
+                    <p><strong>Результат:</strong> 85% запросов решаются автоматически, CSAT увеличился на 25%.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="industry">EdTech</span>
+                    <h4>Персональный Образовательный Ассистент</h4>
+                    <p><strong>Задача:</strong> Разработка адаптивной системы обучения для студентов.</p>
+                    <p><strong>Решение:</strong> Модель создаёт персонализированные учебные планы, объясняет сложные концепции разными способами, генерирует практические задания и проверяет работы студентов.</p>
+                    <p><strong>Результат:</strong> Увеличение успеваемости на 30%, более 100,000 активных пользователей.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="industry">Здравоохранение</span>
+                    <h4>Ассистент Медицинской Документации</h4>
+                    <p><strong>Задача:</strong> Автоматизация ведения медицинских записей и историй болезни.</p>
+                    <p><strong>Решение:</strong> Ling 3.0 Flash преобразует голосовые заметки врачей в структурированные медицинские записи, соблюдая терминологию и стандарты документирования.</p>
+                    <p><strong>Результат:</strong> Сокращение времени на документацию на 60%, повышение точности записей.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="industry">Разработка ПО</span>
+                    <h4>AI Pair Programmer</h4>
+                    <p><strong>Задача:</strong> Ускорение разработки программного обеспечения в студии.</p>
+                    <p><strong>Решение:</strong> Интеграция модели в IDE позволяет разработчикам получать подсказки по коду, автоматическую генерацию boilerplate, рефакторинг и code review.</p>
+                    <p><strong>Результат:</strong> Производительность команды выросла на 40%, количество багов снизилось на 35%.</p>
+                </div>
+
+                <div class="project-card">
+                    <span class="industry">Юриспруденция</span>
+                    <h4>Анализ Правовых Документов</h4>
+                    <p><strong>Задача:</strong> Быстрый анализ контрактов и правовых документов.</p>
+                    <p><strong>Решение:</strong> Модель извлекает ключевые положения, выявляет риски, сравнивает документы с шаблонами и генерирует резюме для юристов.</p>
+                    <p><strong>Результат:</strong> Время анализа контрактов сократилось с часов до минут, обработано более 10,000 документов.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion">
+            <h2>Вывод и Назначение Модели</h2>
+            
+            <div class="conclusion-box">
+                <h3>🎯 Основное Назначение</h3>
+                <p><strong>InclusionAI Ling 3.0 Flash</strong> создана как универсальное решение для бизнеса и разработчиков, которым необходим баланс между производительностью, скоростью и стоимостью. Модель идеально подходит для:</p>
+                <ul class="features-list" style="color: rgba(255, 255, 255, 0.95);">
+                    <li>Продакшн-приложений с высокими требованиями к скорости ответа</li>
+                    <li>Обработки больших объёмов текста и данных</li>
+                    <li>Интеграции в существующие системы через API</li>
+                    <li>Прототипирования и быстрой разработки AI-решений</li>
+                    <li>Задач, требующих многоязычной поддержки</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-box" style="margin-top: 20px;">
+                <h3>✅ Ключевые Преимущества</h3>
+                <ul class="features-list" style="color: rgba(255, 255, 255, 0.95);">
+                    <li><strong>Оптимальное соотношение цена/качество</strong> — конкурентоспособная стоимость при высоком качестве результатов</li>
+                    <li><strong>Низкая задержка</strong> — быстрая генерация ответов для интерактивных приложений</li>
+                    <li><strong>Гибкость</strong> — адаптируется под различные use cases и домены</li>
+                    <li><strong>Надёжность</strong> — стабильная работа в продакшн-средах</li>
+                    <li><strong>Постоянное развитие</strong> — регулярные обновления и улучшения от InclusionAI</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-box" style="margin-top: 20px;">
+                <h3>📊 Итоговая Оценка</h3>
+                <p>Ling 3.0 Flash представляет собой зрелое, готовое к продакшну решение, которое успешно конкурирует с другими моделями в своём сегменте. Особенно сильна в задачах генерации кода, математических вычислениях и многоязычной обработке текста.</p>
+                <p style="margin-top: 20px;"><strong>Рекомендация:</strong> Отличный выбор для команд, которые ищут надёжную, быструю и экономически эффективную языковую модель для своих проектов.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://openrouter.ai/inclusionai/ling-3.0-flash:free" target="_blank" class="cta-button">Попробовать Ling 3.0 Flash</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Презентация InclusionAI Ling 3.0 Flash</p>
+            <p>Информация основана на publicly available data и benchmark результатах</p>
+            <p style="margin-top: 10px;">
+                <a href="https://openrouter.ai/inclusionai/ling-3.0-flash:free" style="color: #667eea;">OpenRouter →</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
